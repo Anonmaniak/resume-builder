@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="en" data-color-scheme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resume Builder</title>
+  <style>
+    /* === PERPLEXITY DESIGN SYSTEM (from prompt) === */
+    :root {
+      --color-white: rgba(255, 255, 255, 1);
+      --color-black: rgba(0, 0, 0, 1);
+      --color-cream-50: rgba(252, 252, 249, 1);
+      --color-cream-100: rgba(255, 255, 253, 1);
+      --color-gray-200: rgba(245, 245, 245, 1);
+      --color-gray-300: rgba(167, 169, 169, 1);
+      --color-gray-400: rgba(119, 124, 124, 1);
+      --color-slate-500: rgba(98, 108, 113, 1);
+      --color-brown-600: rgba(94, 82, 64, 1);
+      --color-charcoal-700: rgba(31, 33, 33, 1);
+      --color-charcoal-800: rgba(38, 40, 40, 1);
+      --color-slate-900: rgba(19, 52, 59, 1);
+      --color-teal-300: rgba(50, 184, 198, 1);
+      --color-teal-400: rgba(45, 166, 178, 1);
+      --color-teal-500: rgba(33, 128, 141, 1);
+      --color-teal-600: rgba(29, 116, 128, 1);
+      --color-teal-700: rgba(26, 104, 115, 1);
+      --color-teal-800: rgba(41, 150, 161, 1);
+      --color-red-400: rgba(255, 84, 89, 1);
+      --color-red-500: rgba(192, 21, 47, 1);
+      --color-orange-400: rgba(230, 129, 97, 1);
+      --color-orange-500: rgba(168, 75, 47, 1);
+
+      --color-brown-600-rgb: 94, 82, 64;
+      --color-teal-500-rgb: 33, 128, 141;
+      --color-slate-900-rgb: 19, 52, 59;
+      --color-slate-500-rgb: 98, 108, 113;
+      --color-red-500-rgb: 192, 21, 47;
+      --color-red-400-rgb: 255, 84, 89;
+      --color-orange-500-rgb: 168, 75, 47;
+      --color-orange-400-rgb: 230, 129, 97;
+
+      --color-bg-1: rgba(59, 130, 246, 0.08);
+      --color-bg-2: rgba(245, 158, 11, 0.08);
+      --color-bg-3: rgba(34, 197, 94, 0.08);
+      --color-bg-4: rgba(239, 68, 68, 0.08);
+      --color-bg-5: rgba(147, 51, 234, 0.08);
+      --color-bg-6: rgba(249, 115, 22, 0.08);
+      --color-bg-7: rgba(236, 72, 153, 0.08);
+      --color-bg-8: rgba(6, 182, 212, 0.08);
+
+      --color-background: var(--color-cream-50);
+      --color-surface: var(--color-cream-100);
+      --color-text: var(--color-slate-900);
+      --color-text-secondary: var(--color-slate-500);
+      --color-primary: var(--color-teal-500);
+      --color-primary-hover: var(--color-teal-600);
+      --color-primary-active: var(--color-teal-700);
+      --color-secondary: rgba(var(--color-brown-600-rgb), 0.12);
+      --color-secondary-hover: rgba(var(--color-brown-600-rgb), 0.2);
+      --color-secondary-active: rgba(var(--color-brown-600-rgb), 0.25);
+      --color-border: rgba(var(--color-brown-600-rgb), 0.2);
+      --color-btn-primary-text: var(--color-cream-50);
+      --color-card-border: rgba(var(--color-brown-600-rgb), 0.12);
+      --color-card-border-inner: rgba(var(--color-brown-600-rgb), 0.12);
+      --color-error: var(--color-red-500);
+      --color-success: var(--color-teal-500);
+      --color-warning: var(--color-orange-500);
+      --color-info: var(--color-slate-500);
+      --color-focus-ring: rgba(var(--color-teal-500-rgb), 0.4);
+      --color-select-caret: rgba(var(--color-slate-900-rgb), 0.8);
+
+      --focus-ring: 0 0 0 3px var(--color-focus-ring);
+      --focus-outline: 2px solid var(--color-primary);
+      --status-bg-opacity: 0.15;
+      --status-border-opacity: 0.25;
+      --select-caret-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23134252' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      --select-caret-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23f5f5f5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+
+      --color-success-rgb: 33, 128, 141;
+      --color-error-rgb: 192, 21, 47;
+      --color-warning-rgb: 168, 75, 47;
+      --color-info-rgb: 98, 108, 113;
+
+      --font-family-base: "FKGroteskNeue", "Geist", "Inter", -apple-system,
+        BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-family-mono: "Berkeley Mono", ui-monospace, SFMono-Regular, Menlo,
+        Monaco, Consolas, monospace;
+      --font-size-xs: 11px;
+      --font-size-sm: 12px;
+      --font-size-base: 14px;
+      --font-size-md: 14px;
+      --font-size-lg: 16px;
+      --font-size-xl: 18px;
+      --font-size-2xl: 20px;
+      --font-size-3xl: 24px;
+      --font-size-4xl: 30px;
+      --font-weight-normal: 400;
+      --font-weight-medium: 500;
+      --font-weight-semibold: 550;
+      --font-weight-bold: 600;
+      --line-height-tight: 1.2;
+      --line-height-normal: 1.5;
+      --letter-spacing-tight: -0.01em;
+
+      --space-0: 0;
+      --space-1: 1px;
+      --space-2: 2px;
+      --space-4: 4px;
+      --space-6: 6px;
+      --space-8: 8px;
+      --space-10: 10px;
+      --space-12: 12px;
+      --space-16: 16px;
+      --space-20: 20px;
+      --space-24: 24px;
+      --space-32: 32px;
+
+      --radius-sm: 6px;
+      --radius-base: 8px;
+      --radius-md: 10px;
+      --radius-lg: 12px;
+      --radius-full: 9999px;
+
+      --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.02);
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.04),
+        0 2px 4px -1px rgba(0, 0, 0, 0.02);
+      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.04),
+        0 4px 6px -2px rgba(0, 0, 0, 0.02);
+      --shadow-inset-sm: inset 0 1px 0 rgba(255, 255, 255, 0.15),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.03);
+
+      --duration-fast: 150ms;
+      --duration-normal: 250ms;
+      --ease-standard: cubic-bezier(0.16, 1, 0.3, 1);
+
+      --container-sm: 640px;
+      --container-md: 768px;
+      --container-lg: 1024px;
+      --container-xl: 1280px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --color-gray-400-rgb: 119, 124, 124;
+        --color-teal-300-rgb: 50, 184, 198;
+        --color-gray-300-rgb: 167, 169, 169;
+        --color-gray-200-rgb: 245, 245, 245;
+
+        --color-bg-1: rgba(29, 78, 216, 0.15);
+        --color-bg-2: rgba(180, 83, 9, 0.15);
+        --color-bg-3: rgba(21, 128, 61, 0.15);
+        --color-bg-4: rgba(185, 28, 28, 0.15);
+        --color-bg-5: rgba(107, 33, 168, 0.15);
+        --color-bg-6: rgba(194, 65, 12, 0.15);
+        --color-bg-7: rgba(190, 24, 93, 0.15);
+        --color-bg-8: rgba(8, 145, 178, 0.15);
+
+        --color-background: var(--color-charcoal-700);
+        --color-surface: var(--color-charcoal-800);
+        --color-text: var(--color-gray-200);
+        --color-text-secondary: rgba(var(--color-gray-300-rgb), 0.7);
+        --color-primary: var(--color-teal-300);
+        --color-primary-hover: var(--color-teal-400);
+        --color-primary-active: var(--color-teal-800);
+        --color-secondary: rgba(var(--color-gray-400-rgb), 0.15);
+        --color-secondary-hover: rgba(var(--color-gray-400-rgb), 0.25);
+        --color-secondary-active: rgba(var(--color-gray-400-rgb), 0.3);
+        --color-border: rgba(var(--color-gray-400-rgb), 0.3);
+        --color-error: var(--color-red-400);
+        --color-success: var(--color-teal-300);
+        --color-warning: var(--color-orange-400);
+        --color-info: var(--color-gray-300);
+        --color-focus-ring: rgba(var(--color-teal-300-rgb), 0.4);
+        --color-btn-primary-text: var(--color-slate-900);
+        --color-card-border: rgba(var(--color-gray-400-rgb), 0.2);
+        --color-card-border-inner: rgba(var(--color-gray-400-rgb), 0.15);
+        --shadow-inset-sm: inset 0 1px 0 rgba(255, 255, 255, 0.1),
+          inset 0 -1px 0 rgba(0, 0, 0, 0.15);
+        --button-border-secondary: rgba(var(--color-gray-400-rgb), 0.2);
+        --color-border-secondary: rgba(var(--color-gray-400-rgb), 0.2);
+        --color-select-caret: rgba(var(--color-gray-200-rgb), 0.8);
+
+        --focus-ring: 0 0 0 3px var(--color-focus-ring);
+        --focus-outline: 2px solid var(--color-primary);
+        --status-bg-opacity: 0.15;
+        --status-border-opacity: 0.25;
+        --select-caret-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23134252' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+        --select-caret-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23f5f5f5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+
+        --color-success-rgb: var(--color-teal-300-rgb);
+        --color-error-rgb: var(--color-red-400-rgb);
+        --color-warning-rgb: var(--color-orange-400-rgb);
+        --color-info-rgb: var(--color-gray-300-rgb);
+      }
+    }
+
+    [data-color-scheme="dark"] {
+      --color-gray-400-rgb: 119, 124, 124;
+      --color-teal-300-rgb: 50, 184, 198;
+      --color-gray-300-rgb: 167, 169, 169;
+      --color-gray-200-rgb: 245, 245, 245;
+
+      --color-bg-1: rgba(29, 78, 216, 0.15);
+      --color-bg-2: rgba(180, 83, 9, 0.15);
+      --color-bg-3: rgba(21, 128, 61, 0.15);
+      --color-bg-4: rgba(185, 28, 28, 0.15);
+      --color-bg-5: rgba(107, 33, 168, 0.15);
+      --color-bg-6: rgba(194, 65, 12, 0.15);
+      --color-bg-7: rgba(190, 24, 93, 0.15);
+      --color-bg-8: rgba(8, 145, 178, 0.15);
+
+      --color-background: var(--color-charcoal-700);
+      --color-surface: var(--color-charcoal-800);
+      --color-text: var(--color-gray-200);
+      --color-text-secondary: rgba(var(--color-gray-300-rgb), 0.7);
+      --color-primary: var(--color-teal-300);
+      --color-primary-hover: var(--color-teal-400);
+      --color-primary-active: var(--color-teal-800);
+      --color-secondary: rgba(var(--color-gray-400-rgb), 0.15);
+      --color-secondary-hover: rgba(var(--color-gray-400-rgb), 0.25);
+      --color-secondary-active: rgba(var(--color-gray-400-rgb), 0.3);
+      --color-border: rgba(var(--color-gray-400-rgb), 0.3);
+      --color-error: var(--color-red-400);
+      --color-success: var(--color-teal-300);
+      --color-warning: var(--color-orange-400);
+      --color-info: var(--color-gray-300);
+      --color-focus-ring: rgba(var(--color-teal-300-rgb), 0.4);
+      --color-btn-primary-text: var(--color-slate-900);
+      --color-card-border: rgba(var(--color-gray-400-rgb), 0.15);
+      --color-card-border-inner: rgba(var(--color-gray-400-rgb), 0.15);
+      --shadow-inset-sm: inset 0 1px 0 rgba(255, 255, 255, 0.1),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.15);
+      --color-border-secondary: rgba(var(--color-gray-400-rgb), 0.2);
+      --color-select-caret: rgba(var(--color-gray-200-rgb), 0.8);
+
+      --focus-ring: 0 0 0 3px var(--color-focus-ring);
+      --focus-outline: 2px solid var(--color-primary);
+      --status-bg-opacity: 0.15;
+      --status-border-opacity: 0.25;
+      --select-caret-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23134252' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      --select-caret-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23f5f5f5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+
+      --color-success-rgb: var(--color-teal-300-rgb);
+      --color-error-rgb: var(--color-red-400-rgb);
+      --color-warning-rgb: var(--color-orange-400-rgb);
+      --color-info-rgb: var(--color-gray-300-rgb);
+    }
+
+    [data-color-scheme="light"] {
+      --color-brown-600-rgb: 94, 82, 64;
+      --color-teal-500-rgb: 33, 128, 141;
+      --color-slate-900-rgb: 19, 52, 59;
+
+      --color-background: var(--color-cream-50);
+      --color-surface: var(--color-cream-100);
+      --color-text: var(--color-slate-900);
+      --color-text-secondary: var(--color-slate-500);
+      --color-primary: var(--color-teal-500);
+      --color-primary-hover: var(--color-teal-600);
+      --color-primary-active: var(--color-teal-700);
+      --color-secondary: rgba(var(--color-brown-600-rgb), 0.12);
+      --color-secondary-hover: rgba(var(--color-brown-600-rgb), 0.2);
+      --color-secondary-active: rgba(var(--color-brown-600-rgb), 0.25);
+      --color-border: rgba(var(--color-brown-600-rgb), 0.2);
+      --color-btn-primary-text: var(--color-cream-50);
+      --color-card-border: rgba(var(--color-brown-600-rgb), 0.12);
+      --color-card-border-inner: rgba(var(--color-brown-600-rgb), 0.12);
+      --color-error: var(--color-red-500);
+      --color-success: var(--color-teal-500);
+      --color-warning: var(--color-orange-500);
+      --color-info: var(--color-slate-500);
+      --color-focus-ring: rgba(var(--color-teal-500-rgb), 0.4);
+
+      --color-success-rgb: var(--color-teal-500-rgb);
+      --color-error-rgb: var(--color-red-500-rgb);
+      --color-warning-rgb: var(--color-orange-500-rgb);
+      --color-info-rgb: var(--color-slate-500-rgb);
+    }
+
+    html {
+      font-size: var(--font-size-base);
+      font-family: var(--font-family-base);
+      line-height: var(--line-height-normal);
+      color: var(--color-text);
+      background-color: var(--color-background);
+      -webkit-font-smoothing: antialiased;
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: inherit;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      margin: 0;
+      font-weight: var(--font-weight-semibold);
+      line-height: var(--line-height-tight);
+      color: var(--color-text);
+      letter-spacing: var(--letter-spacing-tight);
+    }
+
+    h1 {
+      font-size: var(--font-size-4xl);
+    }
+    h2 {
+      font-size: var(--font-size-3xl);
+    }
+    h3 {
+      font-size: var(--font-size-2xl);
+    }
+    h4 {
+      font-size: var(--font-size-xl);
+    }
+
+    p {
+      margin: 0 0 var(--space-16) 0;
+    }
+
+    a {
+      color: var(--color-primary);
+      text-decoration: none;
+      transition: color var(--duration-fast) var(--ease-standard);
+    }
+
+    a:hover {
+      color: var(--color-primary-hover);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-8) var(--space-16);
+      border-radius: var(--radius-base);
+      font-size: var(--font-size-base);
+      font-weight: 500;
+      line-height: 1.5;
+      cursor: pointer;
+      transition: all var(--duration-normal) var(--ease-standard);
+      border: none;
+      text-decoration: none;
+      position: relative;
+    }
+
+    .btn:focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring);
+    }
+
+    .btn--primary {
+      background: var(--color-primary);
+      color: var(--color-btn-primary-text);
+    }
+
+    .btn--primary:hover {
+      background: var(--color-primary-hover);
+    }
+
+    .btn--primary:active {
+      background: var(--color-primary-active);
+    }
+
+    .btn--outline {
+      background: transparent;
+      border: 1px solid var(--color-border);
+      color: var(--color-text);
+    }
+
+    .btn--outline:hover {
+      background: var(--color-secondary);
+    }
+
+    .btn--sm {
+      padding: var(--space-4) var(--space-12);
+      font-size: var(--font-size-sm);
+      border-radius: var(--radius-sm);
+    }
+
+    .btn--full-width {
+      width: 100%;
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .form-control {
+      display: block;
+      width: 100%;
+      padding: var(--space-8) var(--space-12);
+      font-size: var(--font-size-md);
+      line-height: 1.5;
+      color: var(--color-text);
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-base);
+      transition: border-color var(--duration-fast) var(--ease-standard),
+        box-shadow var(--duration-fast) var(--ease-standard);
+    }
+
+    textarea.form-control {
+      font-family: var(--font-family-base);
+      font-size: var(--font-size-base);
+    }
+
+    .form-control:focus {
+      border-color: var(--color-primary);
+      outline: var(--focus-outline);
+    }
+
+    .form-label {
+      display: block;
+      margin-bottom: var(--space-8);
+      font-weight: var(--font-weight-medium);
+      font-size: var(--font-size-sm);
+    }
+
+    .form-group {
+      margin-bottom: var(--space-16);
+    }
+
+    .card {
+      background-color: var(--color-surface);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--color-card-border);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      transition: box-shadow var(--duration-normal) var(--ease-standard);
+    }
+
+    .card:hover {
+      box-shadow: var(--shadow-md);
+    }
+
+    .card__body {
+      padding: var(--space-16);
+    }
+
+    .card__header {
+      padding: var(--space-16);
+      border-bottom: 1px solid var(--color-card-border-inner);
+    }
+
+    .container {
+      width: 100%;
+      margin-right: auto;
+      margin-left: auto;
+      padding-right: var(--space-16);
+      padding-left: var(--space-16);
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        max-width: var(--container-md);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .container {
+        max-width: var(--container-lg);
+      }
+    }
+
+    .layout {
+      min-height: 100vh;
+      background: radial-gradient(
+          circle at top left,
+          rgba(33, 128, 141, 0.12),
+          transparent 55%
+        ),
+        radial-gradient(
+          circle at bottom right,
+          rgba(94, 82, 64, 0.12),
+          transparent 55%
+        );
+      padding: var(--space-24) 0;
+    }
+
+    .app-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1.3fr;
+      gap: var(--space-24);
+      align-items: flex-start;
+    }
+
+    @media (max-width: 900px) {
+      .app-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .page-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: var(--space-24);
+    }
+
+    .page-title h1 {
+      font-size: var(--font-size-3xl);
+    }
+
+    .page-subtitle {
+      font-size: var(--font-size-sm);
+      color: var(--color-text-secondary);
+      margin-top: var(--space-8);
+    }
+
+    .badge {
+      padding: var(--space-4) var(--space-10);
+      border-radius: var(--radius-full);
+      background: var(--color-bg-8);
+      color: var(--color-primary);
+      font-size: var(--font-size-xs);
+      font-weight: var(--font-weight-medium);
+    }
+
+    /* Resume preview styling */
+    .resume-wrapper {
+      background-color: var(--color-surface);
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(var(--color-brown-600-rgb), 0.18);
+      box-shadow: var(--shadow-md);
+      padding: var(--space-16);
+    }
+
+    .resume-page {
+      background: var(--color-white);
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      width: 100%;
+      max-width: 800px;
+      margin: 0 auto;
+      aspect-ratio: 1 / 1.414; /* A4 */
+      padding: 32px 36px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .resume-header-bar {
+      position: absolute;
+      inset: 0;
+      height: 120px;
+      background: linear-gradient(
+        135deg,
+        rgba(33, 128, 141, 0.92),
+        rgba(19, 52, 59, 0.96)
+      );
+      opacity: 0.96;
+      z-index: 0;
+    }
+
+    .resume-inner {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: row;
+      gap: 24px;
+      height: 100%;
+    }
+
+    .resume-main {
+      flex: 3;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .resume-sidebar {
+      flex: 1.6;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .resume-name-block {
+      color: var(--color-white);
+      margin-bottom: 12px;
+    }
+
+    .resume-name {
+      font-size: 26px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .resume-title {
+      font-size: 13px;
+      opacity: 0.92;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .summary-chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .summary-chip {
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(252, 252, 249, 0.12);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .resume-section {
+      margin-top: 8px;
+    }
+
+    .resume-section-title {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(19, 52, 59, 0.9);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .resume-section-title::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(
+        to right,
+        rgba(33, 128, 141, 0.55),
+        rgba(94, 82, 64, 0.05)
+      );
+    }
+
+    .resume-body-text {
+      font-size: 11px;
+      color: rgba(31, 33, 33, 0.95);
+      line-height: 1.5;
+    }
+
+    .resume-list {
+      list-style: none;
+      padding-left: 0;
+      margin: 0;
+    }
+
+    .resume-list li {
+      font-size: 11px;
+      margin-bottom: 4px;
+      position: relative;
+      padding-left: 10px;
+    }
+
+    .resume-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: rgba(33, 128, 141, 0.9);
+    }
+
+    .resume-job {
+      margin-bottom: 6px;
+    }
+
+    .resume-job-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 600;
+      color: rgba(19, 52, 59, 0.95);
+    }
+
+    .resume-job-meta {
+      font-size: 10px;
+      color: rgba(98, 108, 113, 0.9);
+      margin-bottom: 2px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .pill {
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(33, 128, 141, 0.22);
+      font-size: 10px;
+      background: rgba(33, 128, 141, 0.03);
+      white-space: nowrap;
+    }
+
+    .pill--soft {
+      border-color: rgba(94, 82, 64, 0.25);
+      background: rgba(94, 82, 64, 0.05);
+    }
+
+    .contact-item {
+      font-size: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+      color: rgba(252, 252, 249, 0.95);
+    }
+
+    .contact-label {
+      opacity: 0.7;
+      min-width: 44px;
+    }
+
+    .sidebar-card {
+      margin-top: 80px;
+      padding-top: 6px;
+      border-top: 1px solid rgba(19, 52, 59, 0.08);
+    }
+
+    .resume-footer-bar {
+      position: absolute;
+      inset-inline: 28px;
+      bottom: 18px;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(
+        90deg,
+        rgba(94, 82, 64, 0.35),
+        rgba(33, 128, 141, 0.85),
+        rgba(94, 82, 64, 0.35)
+      );
+      opacity: 0.9;
+    }
+
+    .resume-tagline {
+      position: absolute;
+      bottom: 26px;
+      left: 36px;
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: rgba(19, 52, 59, 0.7);
+      background: rgba(252, 252, 249, 0.92);
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(33, 128, 141, 0.28);
+    }
+
+    .resume-no-print {
+      font-size: 11px;
+      color: rgba(98, 108, 113, 0.85);
+      margin-top: 8px;
+      text-align: right;
+    }
+
+    @media (max-width: 600px) {
+      .resume-page {
+        padding: 20px 18px;
+      }
+      .resume-inner {
+        flex-direction: column;
+      }
+      .sidebar-card {
+        margin-top: 8px;
+      }
+      .resume-footer-bar {
+        inset-inline: 18px;
+        bottom: 14px;
+      }
+      .resume-tagline {
+        bottom: 20px;
+        left: 22px;
+      }
+    }
+
+    @page {
+      margin: 0;
+    }
+
+    @font-face {
+      font-family: 'FKGroteskNeue';
+      src: url('https://r2cdn.perplexity.ai/fonts/FKGroteskNeue.woff2')
+        format('woff2');
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <div class="container">
+      <header class="page-title">
+        <div>
+          <h1>Resume Studio</h1>
+          <p class="page-subtitle">
+            Fill your details on the left, preview on the right, then click
+            &ldquo;Download Resume&rdquo; to export a polished PDF-style resume.
+          </p>
+          <div style="display: flex; align-items: center; gap: var(--space-12); margin-top: var(--space-12);">
+            <span style="font-size: var(--font-size-xs); color: var(--color-text-secondary);">Built with:</span>
+            <img src="https://render.com/images/logo-text.svg" alt="Render" style="height: 20px; opacity: 0.7;" />
+            <img src="https://www.airtable.com/images/logo.svg" alt="Airtable" style="height: 20px; opacity: 0.7;" />
+          </div>
+        </div>
+        <span class="badge">One‑page modern layout</span>
+      </header>
+
+      <div class="app-grid">
+        <!-- FORM PANEL -->
+        <section>
+          <div class="card">
+            <div class="card__header">
+              <h3>Candidate Details</h3>
+            </div>
+            <div class="card__body">
+              <form id="resume-form">
+                <div class="form-group">
+                  <label class="form-label" for="fullName">Full name</label>
+                  <input
+                    id="fullName"
+                    class="form-control"
+                    type="text"
+                    placeholder="e.g. Aditya Sharma"
+                    value="Aditya Sharma"
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="headline">Headline / Role</label>
+                  <input
+                    id="headline"
+                    class="form-control"
+                    type="text"
+                    placeholder="e.g. Blockchain &amp; Full‑Stack Engineer"
+                    value="Blockchain &amp; Full‑Stack Engineer"
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="summary">
+                    2–3 line summary
+                  </label>
+                  <textarea
+                    id="summary"
+                    class="form-control"
+                    rows="3"
+                    placeholder="Short, sharp summary of who you are and what you bring."
+                  >Full‑stack engineer specialising in Ethereum, transaction automation, and performant web apps. I design and ship robust systems from smart contracts to polished frontends.</textarea>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="location">Location</label>
+                  <input
+                    id="location"
+                    class="form-control"
+                    type="text"
+                    placeholder="City, Country"
+                    value="Mumbai, India"
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="email">Email</label>
+                  <input
+                    id="email"
+                    class="form-control"
+                    type="email"
+                    placeholder="you@example.com"
+                    value="you@example.com"
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="phone">Phone</label>
+                  <input
+                    id="phone"
+                    class="form-control"
+                    type="text"
+                    placeholder="+91‑XXXXXXXXXX"
+                    value="+91‑9876543210"
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="website">Portfolio / GitHub</label>
+                  <input
+                    id="website"
+                    class="form-control"
+                    type="text"
+                    placeholder="https://github.com/username"
+                    value="https://github.com/username"
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="skillsTechnical">
+                    Technical skills (comma‑separated)
+                  </label>
+                  <input
+                    id="skillsTechnical"
+                    class="form-control"
+                    type="text"
+                    value="Solidity, Ethereum, Ethers.js, Web3.js, React, Next.js, Node.js, TypeScript, PostgreSQL, Redis"
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="skillsSoft">
+                    Strengths / soft skills (comma‑separated)
+                  </label>
+                  <input
+                    id="skillsSoft"
+                    class="form-control"
+                    type="text"
+                    value="System design, Performance tuning, Clean code, Ownership, Mentoring"
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="experience">
+                    Experience (markdown style bullets)
+                  </label>
+                  <textarea
+                    id="experience"
+                    class="form-control"
+                    rows="5"
+                    placeholder="- Company | Role | Dates&#10;- 2–3 bullet points per role"
+                  >- HexLabs • Senior Blockchain Engineer • 2022–Present
+  - Designed gas‑efficient Ethereum transaction flows, cutting average fees by ~25%.
+  - Built React / Node.js dashboards for live transaction monitoring and anomaly alerts.
+  - Led migration of legacy services to modern TypeScript microservices.
+
+- Open Source • Web3 Contributor • 2020–Present
+  - Shipped and maintained tooling around gas estimation and transaction simulation.
+  - Reviewed PRs and mentored new contributors in Solidity and Ethers.js best practices.</textarea>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="education">
+                    Education
+                  </label>
+                  <textarea
+                    id="education"
+                    class="form-control"
+                    rows="3"
+                    placeholder="- Degree • Institute • Years"
+                  >- B.Tech in Computer Science • XYZ University • 2016–2020</textarea>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="highlights">
+                    Highlights / achievements (comma‑separated)
+                  </label>
+                  <input
+                    id="highlights"
+                    class="form-control"
+                    type="text"
+                    value="Deployed production‑grade dApps, Optimised gas usage for high‑volume flows, Led cross‑team integrations"
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="tagline">
+                    Footer tagline (optional)
+                  </label>
+                  <input
+                    id="tagline"
+                    class="form-control"
+                    type="text"
+                    placeholder="e.g. Crafting reliable web3 &amp; web apps end‑to‑end"
+                    value="Crafting reliable web3 &amp; web apps end‑to‑end"
+                  />
+                </div>
+
+                <div class="form-group" style="margin-top: var(--space-24);">
+                  <button
+                    type="button"
+                    id="downloadBtn"
+                    class="btn btn--primary btn--full-width"
+                  >
+                    Download Resume (PDF)
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- PREVIEW PANEL -->
+        <section>
+          <div class="resume-wrapper">
+            <div id="resumePreview" class="resume-page">
+              <div class="resume-header-bar"></div>
+              <div class="resume-inner">
+                <div class="resume-main">
+                  <div class="resume-name-block">
+                    <div id="previewName" class="resume-name">Aditya Sharma</div>
+                    <div id="previewHeadline" class="resume-title">
+                      Blockchain &amp; Full‑Stack Engineer
+                    </div>
+                    <div class="summary-chip-row">
+                      <span class="summary-chip">Web3</span>
+                      <span class="summary-chip">Full‑stack</span>
+                      <span class="summary-chip">Performance</span>
+                    </div>
+                  </div>
+
+                  <div class="resume-section">
+                    <div class="resume-section-title">Profile</div>
+                    <p id="previewSummary" class="resume-body-text">
+                      Full‑stack engineer specialising in Ethereum, transaction automation, and performant web apps. I design and ship robust systems from smart contracts to polished frontends.
+                    </p>
+                  </div>
+
+                  <div class="resume-section">
+                    <div class="resume-section-title">Experience</div>
+                    <div id="previewExperience" class="resume-body-text"></div>
+                  </div>
+
+                  <div class="resume-section">
+                    <div class="resume-section-title">Education</div>
+                    <ul id="previewEducation" class="resume-list"></ul>
+                  </div>
+                </div>
+
+                <div class="resume-sidebar">
+                  <div class="sidebar-card">
+                    <div class="resume-section-title">Contact</div>
+                    <div id="previewContact">
+                      <div class="contact-item">
+                        <span class="contact-label">Location</span>
+                        <span id="previewLocation">Mumbai, India</span>
+                      </div>
+                      <div class="contact-item">
+                        <span class="contact-label">Email</span>
+                        <span id="previewEmail">you@example.com</span>
+                      </div>
+                      <div class="contact-item">
+                        <span class="contact-label">Phone</span>
+                        <span id="previewPhone">+91‑9876543210</span>
+                      </div>
+                      <div class="contact-item">
+                        <span class="contact-label">Website</span>
+                        <span id="previewWebsite">github.com/username</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="resume-section">
+                    <div class="resume-section-title">Skills</div>
+                    <div class="pill-row" id="previewSkillsTechnical"></div>
+                  </div>
+
+                  <div class="resume-section">
+                    <div class="resume-section-title">Strengths</div>
+                    <div class="pill-row" id="previewSkillsSoft"></div>
+                  </div>
+
+                  <div class="resume-section">
+                    <div class="resume-section-title">Highlights</div>
+                    <ul id="previewHighlights" class="resume-list"></ul>
+                  </div>
+                </div>
+              </div>
+
+              <div class="resume-footer-bar"></div>
+              <div id="previewTagline" class="resume-tagline">
+                Crafting reliable web3 &amp; web apps end‑to‑end
+              </div>
+
+              <div class="resume-no-print">
+                This preview is what will be exported when you click
+                &ldquo;Download Resume&rdquo;.
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- html2pdf.js via CDN for client-side PDF export -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" integrity="sha512-YcsIPygYvGU+mLjxJgp7wa9u0edPFsKnz03Wx/ju0RduCMsZ/HXXIQK5vCk1vZ1tcHTul3e8Dqg3smkGz+H3Cw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+  <script>
+    (function () {
+      const $ = (id) => document.getElementById(id);
+
+      const bindInput = (inputId, callback) => {
+        const el = $(inputId);
+        if (!el) return;
+        el.addEventListener('input', () => callback(el.value));
+      };
+
+      const renderChips = (value, targetId, soft) => {
+        const target = $(targetId);
+        if (!target) return;
+        target.innerHTML = '';
+        value
+          .split(',')
+          .map((s) => s.trim())
+          .filter(Boolean)
+          .forEach((item) => {
+            const span = document.createElement('span');
+            span.className = 'pill' + (soft ? ' pill--soft' : '');
+            span.textContent = item;
+            target.appendChild(span);
+          });
+      };
+
+      const renderHighlights = (value, targetId) => {
+        const target = $(targetId);
+        if (!target) return;
+        target.innerHTML = '';
+        value
+          .split(',')
+          .map((s) => s.trim())
+          .filter(Boolean)
+          .forEach((item) => {
+            const li = document.createElement('li');
+            li.textContent = item;
+            target.appendChild(li);
+          });
+      };
+
+      const renderEducation = (value) => {
+        const target = $('previewEducation');
+        if (!target) return;
+        target.innerHTML = '';
+        value
+          .split('\n')
+          .map((s) => s.trim())
+          .filter(Boolean)
+          .forEach((line) => {
+            const clean = line.replace(/^-+\s*/, '');
+            const li = document.createElement('li');
+            li.textContent = clean;
+            target.appendChild(li);
+          });
+      };
+
+      const renderExperience = (value) => {
+        const container = $('previewExperience');
+        if (!container) return;
+        container.innerHTML = '';
+
+        const lines = value.split('\n');
+        let currentBlock = null;
+
+        const flushBlock = () => {
+          if (!currentBlock) return;
+          const block = document.createElement('div');
+          block.className = 'resume-job';
+
+          const header = document.createElement('div');
+          header.className = 'resume-job-header';
+          const left = document.createElement('span');
+          left.textContent = currentBlock.title;
+          const right = document.createElement('span');
+          right.textContent = currentBlock.dates;
+          header.appendChild(left);
+          header.appendChild(right);
+
+          const meta = document.createElement('div');
+          meta.className = 'resume-job-meta';
+          meta.textContent = currentBlock.meta;
+
+          block.appendChild(header);
+          if (currentBlock.meta) block.appendChild(meta);
+
+          if (currentBlock.bullets.length) {
+            const ul = document.createElement('ul');
+            ul.className = 'resume-list';
+            currentBlock.bullets.forEach((b) => {
+              const li = document.createElement('li');
+              li.textContent = b;
+              ul.appendChild(li);
+            });
+            block.appendChild(ul);
+          }
+
+          container.appendChild(block);
+        };
+
+        lines.forEach((raw) => {
+          const line = raw.trim();
+          if (!line) return;
+
+          if (line.startsWith('- ')) {
+            const text = line.replace(/^-+\s*/, '');
+            if (!currentBlock) {
+              currentBlock = {
+                title: text,
+                dates: '',
+                meta: '',
+                bullets: [],
+              };
+            } else {
+              currentBlock.bullets.push(text);
+            }
+          } else {
+            if (!currentBlock) return;
+            currentBlock.bullets.push(line);
+          }
+        });
+
+        flushBlock();
+      };
+
+      bindInput('fullName', (v) => {
+        $('previewName').textContent = v || 'Your Name';
+      });
+
+      bindInput('headline', (v) => {
+        $('previewHeadline').textContent =
+          v || 'Your Role / Specialisation';
+      });
+
+      bindInput('summary', (v) => {
+        $('previewSummary').textContent =
+          v ||
+          'Short summary about your experience, strengths, and what you are aiming for.';
+      });
+
+      bindInput('location', (v) => {
+        $('previewLocation').textContent = v || 'City, Country';
+      });
+
+      bindInput('email', (v) => {
+        $('previewEmail').textContent = v || 'you@example.com';
+      });
+
+      bindInput('phone', (v) => {
+        $('previewPhone').textContent = v || '+91‑XXXXXXXXXX';
+      });
+
+      bindInput('website', (v) => {
+        $('previewWebsite').textContent = v || 'website or GitHub';
+      });
+
+      bindInput('skillsTechnical', (v) =>
+        renderChips(v, 'previewSkillsTechnical', false)
+      );
+      bindInput('skillsSoft', (v) =>
+        renderChips(v, 'previewSkillsSoft', true)
+      );
+      bindInput('highlights', (v) =>
+        renderHighlights(v, 'previewHighlights')
+      );
+      bindInput('education', renderEducation);
+      bindInput('experience', renderExperience);
+      bindInput('tagline', (v) => {
+        $('previewTagline').textContent = v || '';
+      });
+
+      renderChips($('skillsTechnical').value, 'previewSkillsTechnical', false);
+      renderChips($('skillsSoft').value, 'previewSkillsSoft', true);
+      renderHighlights($('highlights').value, 'previewHighlights');
+      renderEducation($('education').value);
+      renderExperience($('experience').value);
+
+      $('downloadBtn').addEventListener('click', () => {
+        const element = document.getElementById('resumePreview');
+        const name = $('fullName').value || 'resume';
+
+        const opt = {
+          margin: 0,
+          filename: name.replace(/\s+/g, '_').toLowerCase() + '_resume.pdf',
+          image: { type: 'jpeg', quality: 0.98 },
+          html2canvas: {
+            scale: 2,
+            useCORS: true,
+            logging: false,
+          },
+          jsPDF: {
+            unit: 'pt',
+            format: 'a4',
+            orientation: 'portrait',
+          },
+        };
+
+        html2pdf().set(opt).from(element).save();
+      });
+    })();
+  </script>
+</body>
+</html>
